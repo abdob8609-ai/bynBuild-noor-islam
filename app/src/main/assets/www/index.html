@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3b30">
+  <title>نور الإسلام</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">☪</div>
+    <div class="brand">
+      <strong>نور الإسلام</strong>
+      <small>رفيقك في كل يوم</small>
+    </div>
+    <button class="icon-btn" id="settingsShortcut" aria-label="الإعدادات">⚙</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">السَّلَامُ عَلَيْكُمْ</div>
+      <h1>أهلاً بك في نور الإسلام</h1>
+      <p>مساحة تجمع القرآن والذكر والتعلّم في مكان واحد.</p>
+      <div class="hero-row">
+        <div><small>التاريخ الهجري</small><b id="hijriDate">—</b></div>
+        <div><small>الورد اليومي</small><b>ابدأ بآيات اليوم</b></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading"><h2>أقسام التطبيق</h2><span>اختر ما تريد</span></div>
+      <div class="tiles">
+        <button class="tile" data-page="quran"><i>📖</i><b>القرآن الكريم</b><small>السور والتلاوة</small></button>
+        <button class="tile" data-page="tasbeeh"><i>📿</i><b>التسبيح</b><small>عداد وأهداف</small></button>
+        <button class="tile" data-page="adhkar"><i>🤲</i><b>الأذكار</b><small>أذكار وأدعية</small></button>
+        <button class="tile" data-page="radio"><i>📻</i><b>الإذاعة</b><small>بث قرآني</small></button>
+        <button class="tile" data-page="kids"><i>🧒</i><b>عالم الأطفال</b><small>تعلم واكتشف</small></button>
+        <button class="tile" data-page="settings"><i>⚙️</i><b>الإعدادات</b><small>خصص تجربتك</small></button>
+      </div>
+    </section>
+
+    <section class="page active" id="page-home">
+      <div class="daily-card">
+        <div><small>رسالة اليوم</small><h3>اجعل لك نصيبًا من القرآن والذكر كل يوم</h3><p>ابدأ بالقليل، وداوم عليه.</p></div>
+        <span>✦</span>
+      </div>
+    </section>
+
+    <section class="page" id="page-quran">
+      <div class="section-heading"><h2>القرآن الكريم</h2><span id="quranStatus">تحميل السور عند الاتصال</span></div>
+      <div class="search-row"><input id="surahSearch" placeholder="ابحث عن سورة..." aria-label="ابحث عن سورة"></div>
+      <div id="surahList" class="surah-list"><div class="empty">جارٍ تجهيز قائمة السور...</div></div>
+      <article id="surahReader" class="reader hidden">
+        <div class="reader-head"><button class="soft-btn" id="backToSurahs">رجوع للسور</button><h3 id="surahTitle"></h3></div>
+        <div id="ayahText" class="ayah-text"></div>
+      </article>
+    </section>
+
+    <section class="page" id="page-tasbeeh">
+      <div class="section-heading"><h2>السبحة الإلكترونية</h2><span>يُحفظ تقدمك على الجهاز</span></div>
+      <label class="field-label" for="dhikrSelect">اختر الذكر</label>
+      <select id="dhikrSelect">
+        <option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option>
+        <option>أستغفر الله</option><option>لا إله إلا الله</option>
+        <option>لا حول ولا قوة إلا بالله</option><option>سبحان الله وبحمده</option>
+        <option>سبحان الله العظيم</option><option>اللهم صل وسلم على نبينا محمد</option>
+      </select>
+      <div class="counter-card">
+        <small>عدد التسبيحات</small>
+        <div class="counter" id="counter">0</div>
+        <div class="target-line">الهدف: <b id="targetLabel">33</b></div>
+        <button class="count-btn" id="countBtn">سبّح</button>
+        <div class="counter-actions">
+          <button class="soft-btn" id="resetCount">إعادة العداد</button>
+          <select id="targetSelect" aria-label="هدف التسبيح"><option value="33">33</option><option value="100">100</option><option value="1000">1000</option><option value="0">بدون هدف</option></select>
+        </div>
+      </div>
+      <p class="muted" id="tasbeehMessage">ابدأ ذكرك الآن.</p>
+    </section>
+
+    <section class="page" id="page-adhkar">
+      <div class="section-heading"><h2>الأذكار والأدعية</h2><span>محتوى بداية</span></div>
+      <div class="adhkar-list">
+        <article class="content-card"><h3>ذكر الاستيقاظ</h3><p>الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.</p><small>يُراجع مصدر كل ذكر وتخريجه قبل النشر النهائي.</small></article>
+        <article class="content-card"><h3>ذكر قبل النوم</h3><p>باسمك اللهم أموت وأحيا.</p><small>صحيح البخاري.</small></article>
+        <article class="content-card"><h3>سيد الاستغفار</h3><p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك...</p><small>يُعرض النص كاملًا بعد إدراج نسخة موثقة ومراجعتها.</small></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-radio">
+      <div class="section-heading"><h2>الإذاعة القرآنية</h2><span>البث المباشر</span></div>
+      <div class="content-card">
+        <div class="radio-icon">📻</div><h3>إذاعة القرآن الكريم من القاهرة</h3>
+        <p class="muted">أضف رابط بث رسميًا أو مرخصًا في ملف الإعدادات قبل تفعيل التشغيل.</p>
+        <audio id="radioAudio" controls preload="none"></audio>
+        <p id="radioStatus" class="small-note">لم يتم إعداد رابط بث بعد.</p>
+      </div>
+      <div class="content-card"><h3>إذاعات أخرى</h3><p>سيتم إضافة محطات من الدول الإسلامية بعد التحقق من روابطها ومصدر ترخيصها.</p></div>
+    </section>
+
+    <section class="page" id="page-kids">
+      <div class="section-heading"><h2>عالم الأطفال</h2><span>تعلم بطريقة ممتعة</span></div>
+      <div class="kids-banner"><div><small>نتعلم كل يوم</small><h3>خطوات صغيرة ومعرفة جميلة</h3></div><span>🌙</span></div>
+      <div class="content-card"><h3>ماذا نتعلم؟</h3><ul><li>قصص الأنبياء والصالحين بمحتوى مناسب للعمر.</li><li>تعلم الوضوء والصلاة خطوة بخطوة.</li><li>حفظ قصار السور والأذكار.</li><li>الصدق والرحمة والأمانة واحترام الآخرين.</li></ul></div>
+      <div class="content-card quiz-card"><h3>سؤال صغير</h3><p id="kidQuestion">كم عدد الصلوات المفروضة في اليوم؟</p><div id="kidAnswers" class="answers"></div><p id="kidFeedback" class="small-note" aria-live="polite"></p></div>
+      <p class="small-note">قسم الأطفال في هذه النسخة تعليمي أولي، دون محادثات عامة أو روابط خارجية.</p>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="section-heading"><h2>الإعدادات</h2><span>خصص التطبيق</span></div>
+      <div class="content-card settings-list">
+        <label>المظهر<select id="themeSelect"><option value="light">فاتح</option><option value="dark">داكن</option></select></label>
+        <label>حجم الخط<select id="fontSelect"><option value="normal">عادي</option><option value="large">كبير</option><option value="xlarge">كبير جدًا</option></select></label>
+        <label>الاهتزاز عند التسبيح<input type="checkbox" id="vibrateToggle"></label>
+        <button class="soft-btn" id="clearLocal">مسح بيانات العداد والإعدادات المحلية</button>
+        <p class="small-note">لا يمسح هذا الزر ملفات التطبيق أو بيانات الهاتف الأخرى.</p>
+      </div>
+      <div class="content-card"><h3>حول نور الإسلام</h3><p>الإصدار التأسيسي 0.1.0</p><p class="small-note">هذا التطبيق أداة مساعدة، ويجب مراجعة المحتوى الشرعي ومصادره قبل الاعتماد والنشر.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button data-page="home" class="nav-item selected"><span>⌂</span><small>الرئيسية</small></button>
+    <button data-page="quran" class="nav-item"><span>۞</span><small>القرآن</small></button>
+    <button data-page="tasbeeh" class="nav-item"><span>◉</span><small>التسبيح</small></button>
+    <button data-page="radio" class="nav-item"><span>♫</span><small>الإذاعة</small></button>
+    <button data-page="settings" class="nav-item"><span>⚙</span><small>الإعدادات</small></button>
+  </nav>
+  <script src="js/app.js"></script>
+</body>
+</html>
